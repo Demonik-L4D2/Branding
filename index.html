@@ -841,44 +841,132 @@
               >JOIN DISCORD</a
             >
 
-            <!-- DISCORD EVENTS WIDGET -->
+            <!-- SLIM AUTO-HIDING EVENT BANNER (only visible when an event is live or scheduled) -->
+            <div id="home-event-banner" style="display: none; width: 100%"></div>
+
+            <!-- DISCORD WIDGET -->
             <div
               class="server-widget"
-              id="events-widget"
+              id="discord-widget"
               style="margin: 0; width: 100%; border-top-color: #5865f2"
             >
-              <div class="widget-header">
-                <div class="status-badge" style="color: #5865f2">
+              <div
+                class="widget-header"
+                style="
+                  justify-content: flex-start;
+                  gap: 15px;
+                  border-bottom: none;
+                  margin-bottom: 0;
+                  padding-bottom: 0;
+                "
+              >
+                <div
+                  style="
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 8px;
+                    border: 2px solid #5865f2;
+                    background: #5865f2;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+                    flex-shrink: 0;
+                  "
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
+                    width="36"
+                    height="36"
                     viewBox="0 0 24 24"
-                    fill="currentColor"
-                    style="vertical-align: middle; margin-right: 6px"
+                    fill="white"
                   >
                     <path
-                      d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z"
+                      d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.23 10.23 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.947 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.086 2.157 2.419 0 1.334-.946 2.419-2.157 2.419z"
                     />
                   </svg>
-                  <span>Discord Events</span>
                 </div>
-                <button
-                  class="refresh-btn"
-                  onclick="
-                    fetchEventsData();
-                    fetchDiscordData();
-                  "
-                  style="color: #5865f2"
-                >
+                <div style="flex-grow: 1">
+                  <div
+                    style="
+                      font-family: &quot;Oswald&quot;, sans-serif;
+                      font-size: 1.5rem;
+                      color: #fff;
+                      letter-spacing: 1px;
+                      text-shadow: 0 0 10px rgba(88, 101, 242, 0.3);
+                    "
+                    id="discord-server-name"
+                  >
+                    DEMONIK L4D2
+                  </div>
+                  <div
+                    style="
+                      color: #5865f2;
+                      font-size: 0.9rem;
+                      text-transform: uppercase;
+                      font-weight: bold;
+                      letter-spacing: 1px;
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                    "
+                  >
+                    <div
+                      class="status-dot discord-dot"
+                      style="display: none"
+                    ></div>
+                    Official Discord Server
+                  </div>
+                </div>
+                <button class="refresh-btn" onclick="fetchDiscordData()">
                   Refresh
                 </button>
               </div>
 
+              <div class="widget-info">
+                <div>
+                  <div class="info-label">Current Status</div>
+                  <div class="info-value discord-status-text">Loading...</div>
+                </div>
+                <div style="text-align: center">
+                  <div class="info-label">In-Game</div>
+                  <div
+                    class="info-value discord-gaming-count"
+                    style="color: #c084fc"
+                  >
+                    --
+                  </div>
+                </div>
+                <div style="text-align: right">
+                  <div class="info-label">Online</div>
+                  <div class="info-value discord-count">--</div>
+                </div>
+              </div>
+
+              <div id="discord-voice-channels" style="margin-bottom: 20px"></div>
+
               <div
-                id="events-list"
-                style="display: flex; flex-direction: column; gap: 15px"
+                class="info-label"
+                style="
+                  margin: 15px 0 10px 0;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
               >
+                <span>Community Activity</span>
+                <span
+                  style="
+                    font-size: 0.75rem;
+                    color: #888;
+                    text-transform: none;
+                    font-weight: normal;
+                  "
+                  >Live Gaming &amp; Online</span
+                >
+              </div>
+
+              <div class="player-list" id="discord-player-list">
                 <div
                   style="
                     padding: 15px;
@@ -887,12 +975,9 @@
                     font-size: 0.9rem;
                   "
                 >
-                  Loading events...
+                  Connecting to Discord...
                 </div>
               </div>
-
-              <!-- VOICE FEATURE AUTO POPS UP RIGHT UNDER EVENT INSIDE SAME BOX -->
-              <div id="discord-voice-channels"></div>
             </div>
           </div>
         </div>
@@ -1156,6 +1241,30 @@
           if (!fields) throw new Error("Invalid Data Format");
           updateTop10FromFields(fields);
 
+          // Parse Discord Events for the slim homepage banner (works even if game server is offline)
+          let discordEvents = [];
+          if (
+            fields.discord_events &&
+            fields.discord_events.arrayValue &&
+            fields.discord_events.arrayValue.values
+          ) {
+            discordEvents = fields.discord_events.arrayValue.values.map(
+              (val) => {
+                const m = val.mapValue ? val.mapValue.fields : {};
+                return {
+                  id: m.id ? m.id.stringValue : "",
+                  name: m.name ? m.name.stringValue : "",
+                  start_time: m.start_time ? m.start_time.stringValue : "",
+                  status: m.status ? m.status.stringValue : "",
+                  user_count: m.user_count?.integerValue
+                    ? parseInt(m.user_count.integerValue)
+                    : (m.user_count?.stringValue ? parseInt(m.user_count.stringValue) : 0),
+                };
+              },
+            );
+          }
+          renderEventBanner(discordEvents);
+
           const isOnline = fields.online ? fields.online.booleanValue : false;
 
           if (!isOnline) throw new Error("Server Reported Offline");
@@ -1280,41 +1389,6 @@
             if (graphContainer) graphContainer.style.display = "none";
           }
 
-          // Parse Discord Events (Array of Maps)
-          let discordEvents = [];
-          if (
-            fields.discord_events &&
-            fields.discord_events.arrayValue &&
-            fields.discord_events.arrayValue.values
-          ) {
-            discordEvents = fields.discord_events.arrayValue.values.map(
-              (val) => {
-                const m = val.mapValue ? val.mapValue.fields : {};
-                return {
-                  id: m.id ? m.id.stringValue : "",
-                  name: m.name ? m.name.stringValue : "",
-                  description: m.description ? m.description.stringValue : "",
-                  start_time: m.start_time ? m.start_time.stringValue : "",
-                  end_time:
-                    m.end_time && m.end_time.stringValue
-                      ? m.end_time.stringValue
-                      : null,
-                  status: m.status ? m.status.stringValue : "",
-                  location: m.location ? m.location.stringValue : "",
-                  url: m.url ? m.url.stringValue : "",
-                  cover_url:
-                    m.cover_url && m.cover_url.stringValue
-                      ? m.cover_url.stringValue
-                      : null,
-                  user_count: m.user_count?.integerValue
-                    ? parseInt(m.user_count.integerValue)
-                    : (m.user_count?.stringValue ? parseInt(m.user_count.stringValue) : 0),
-                };
-              },
-            );
-          }
-          renderDiscordEvents(discordEvents);
-
           // Success State
           dotEl.style.backgroundColor = "#16a34a"; // Green
           dotEl.style.boxShadow = "0 0 10px #16a34a";
@@ -1330,80 +1404,19 @@
                     Server may be offline, start the Discord Bot to sync status.
                   </div>
                 `;
-
-          const eventsListEl = document.getElementById("events-list");
-          if (eventsListEl) {
-            eventsListEl.innerHTML = `
-                    <div style="padding: 25px; text-align: center; color: #888; background: rgba(0, 0, 0, 0.2); border-radius: 6px; border: 1px dashed rgba(255, 255, 255, 0.1);">
-                      <div style="font-weight: bold; color: #dc2626; margin-bottom: 4px;">Events Unavailable</div>
-                      <div style="font-size: 0.85rem; color: #666;">Could not sync events from the Discord bot.</div>
-                    </div>
-                  `;
-          }
         } finally {
           if (btn) btn.innerText = "REFRESH";
         }
       }
 
-      async function fetchEventsData() {
-        const btn = document.querySelector("#events-widget .refresh-btn");
-        if (btn) btn.innerText = "REFRESHING...";
-
-        try {
-          const response = await fetch(API_URL);
-          if (!response.ok) throw new Error("API Network Error");
-
-          const json = await response.json();
-          const fields = json.fields;
-
-          // Parse Discord Events (Array of Maps)
-          let discordEvents = [];
-          if (
-            fields.discord_events &&
-            fields.discord_events.arrayValue &&
-            fields.discord_events.arrayValue.values
-          ) {
-            discordEvents = fields.discord_events.arrayValue.values.map(
-              (val) => {
-                const m = val.mapValue ? val.mapValue.fields : {};
-                return {
-                  id: m.id ? m.id.stringValue : "",
-                  name: m.name ? m.name.stringValue : "",
-                  description: m.description ? m.description.stringValue : "",
-                  start_time: m.start_time ? m.start_time.stringValue : "",
-                  end_time:
-                    m.end_time && m.end_time.stringValue
-                      ? m.end_time.stringValue
-                      : null,
-                  status: m.status ? m.status.stringValue : "",
-                  location: m.location ? m.location.stringValue : "",
-                  url: m.url ? m.url.stringValue : "",
-                  cover_url:
-                    m.cover_url && m.cover_url.stringValue
-                      ? m.cover_url.stringValue
-                      : null,
-                  user_count: m.user_count?.integerValue
-                    ? parseInt(m.user_count.integerValue)
-                    : (m.user_count?.stringValue ? parseInt(m.user_count.stringValue) : 0),
-                };
-              },
-            );
-          }
-          renderDiscordEvents(discordEvents);
-        } catch (e) {
-          console.error("Events Refresh Error:", e);
-          const eventsListEl = document.getElementById("events-list");
-          if (eventsListEl) {
-            eventsListEl.innerHTML = `
-                    <div style="padding: 25px; text-align: center; color: #888; background: rgba(0, 0, 0, 0.2); border-radius: 6px; border: 1px dashed rgba(255, 255, 255, 0.1);">
-                      <div style="font-weight: bold; color: #dc2626; margin-bottom: 4px;">Events Unavailable</div>
-                      <div style="font-size: 0.85rem; color: #666;">Could not sync events from the Discord bot.</div>
-                    </div>
-                  `;
-          }
-        } finally {
-          if (btn) btn.innerText = "Refresh";
-        }
+      function escapeHtml(text) {
+        if (!text) return "";
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
       }
 
       function formatEventTime(isoString) {
@@ -1441,142 +1454,71 @@
         return `Starts in ${diffDays}d`;
       }
 
-      function parseDiscordMarkdown(text) {
-        if (!text) return "";
+      function renderEventBanner(discordEvents) {
+        const bannerEl = document.getElementById("home-event-banner");
+        if (!bannerEl) return;
 
-        // Translate common emoji shortcodes first to avoid underscore conflicts (e.g. :test_tube:)
-        const emojiMap = {
-          ":one:": "1️⃣",
-          ":two:": "2️⃣",
-          ":three:": "3️⃣",
-          ":four:": "4️⃣",
-          ":five:": "5️⃣",
-          ":six:": "6️⃣",
-          ":seven:": "7️⃣",
-          ":eight:": "8️⃣",
-          ":nine:": "9️⃣",
-          ":zero:": "0️⃣",
-          ":test_tube:": "🧪",
-          ":video_game:": "🎮",
-          ":loudspeaker:": "📢",
-          ":calendar:": "📅",
-          ":trophy:": "🏆",
-          ":crown:": "👑",
-          ":fire:": "🔥",
-          ":warning:": "⚠️",
-          ":alarm_clock:": "⏰",
-          ":party:": "🎉",
-          ":martial_arts_uniform:": "🥋",
-        };
+        if (!discordEvents || discordEvents.length === 0) {
+          bannerEl.style.display = "none";
+          bannerEl.innerHTML = "";
+          return;
+        }
 
-        let parsed = text;
-        Object.keys(emojiMap).forEach((key) => {
-          parsed = parsed.replaceAll(key, emojiMap[key]);
+        const sorted = [...discordEvents].sort((a, b) => {
+          if (a.status === "active" && b.status !== "active") return -1;
+          if (b.status === "active" && a.status !== "active") return 1;
+          return new Date(a.start_time) - new Date(b.start_time);
         });
 
-        // Strip custom Discord emoji codes like <:emoji_name:123456789> or <a:emoji_name:123456789>
-        parsed = parsed.replace(/<a?:[a-zA-Z0-9_-]+:\d+>/g, "");
+        const ev = sorted[0];
+        const isActive = ev.status === "active";
+        const badgeClass = isActive ? "active" : "scheduled";
+        const badgeText = isActive ? "Live Now" : "Upcoming Event";
+        const accentBorder = isActive ? "#23a559" : "#5865f2";
+        const formattedTime = formatEventTime(ev.start_time);
+        const relativeTime = getRelativeEventTime(ev.start_time, ev.status);
+        const extraCount =
+          sorted.length > 1
+            ? `<span style="color: #9ca3af; font-size: 0.78rem;">&nbsp;(+${sorted.length - 1} more)</span>`
+            : "";
 
-        // Strip remaining :emoji_name: patterns to prevent raw text display and underscore issues
-        parsed = parsed.replace(/:[a-zA-Z0-9_-]+:/g, "");
-
-        let html = parsed
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-
-        html = html.replace(
-          /\*\*\*(.*?)\*\*\*/g,
-          "<strong><em>$1</em></strong>",
-        );
-        html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-        html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
-        html = html.replace(/_(.*?)_/g, "<em>$1</em>");
-        html = html.replace(/__(.*?)__/g, "<u>$1</u>");
-        html = html.replace(/~~(.*?)~~/g, "<s>$1</s>");
-        html = html.replace(/`(.*?)`/g, "<code>$1</code>");
-        html = html.replace(
-          /\[(.*?)\]\((.*?)\)/g,
-          '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #5865F2; text-decoration: underline;">$1</a>',
-        );
-
-        return html;
-      }
-
-      function renderDiscordEvents(discordEvents) {
-        const eventsListEl = document.getElementById("events-list");
-        if (!eventsListEl) return;
-
-        if (discordEvents.length > 0) {
-          eventsListEl.innerHTML = discordEvents
-            .map((event) => {
-              const badgeClass =
-                event.status === "active" ? "active" : "scheduled";
-              const badgeText =
-                event.status === "active" ? "Live Now" : "Upcoming";
-              const relativeTime = getRelativeEventTime(
-                event.start_time,
-                event.status,
-              );
-              const formattedTime = formatEventTime(event.start_time);
-
-              const coverHtml = event.cover_url
-                ? `<img src="${event.cover_url}" class="event-cover" alt="${event.name}" />`
-                : `<div class="event-cover-placeholder"></div>`;
-
-              const descHtml = event.description
-                ? `<div class="event-desc">${parseDiscordMarkdown(event.description)}</div>`
-                : "";
-
-              const locHtml = event.location
-                ? `<div class="event-location">
-                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C10.3 20 2 12.3 2 10a10 10 0 0 1 20 0c0 2.3-8.3 10-10 11.7z"/></svg>
-                         <span>${event.location}</span>
-                       </div>`
-                : "";
-
-              const interestedHtml = event.user_count > 0
-                ? `<span class="event-interested" title="${event.user_count} People Interested">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                     ${event.user_count} Interested
-                   </span>`
-                : "";
-
-              return `
-                    <div class="event-card">
-                      ${coverHtml}
-                      <div class="event-details">
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-                          <div style="display: flex; align-items: center; gap: 8px;">
-                            <span class="event-badge ${badgeClass}">${badgeText}</span>
-                            ${interestedHtml}
-                          </div>
-                          <span class="event-time" style="font-weight: bold; color: #5865F2;">${relativeTime}</span>
-                        </div>
-                        <h4 class="event-title">${event.name}</h4>
-                        <div class="event-time">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                          <span>${formattedTime}</span>
-                        </div>
-                        ${descHtml}
-                        ${locHtml}
-                        <a href="${event.url}" target="_blank" rel="noopener noreferrer" class="event-btn">Join Event</a>
-                      </div>
-                    </div>
-                  `;
-            })
-            .join("");
-        } else {
-          eventsListEl.innerHTML = `
-                  <div style="padding: 25px; text-align: center; color: #888; background: rgba(0, 0, 0, 0.2); border-radius: 6px; border: 1px dashed rgba(255, 255, 255, 0.1);">
-                    <div style="font-size: 1.5rem; margin-bottom: 8px;">📅</div>
-                    <div style="font-weight: bold; color: #eee; margin-bottom: 4px;">No Events Scheduled</div>
-                    <div style="font-size: 0.85rem; color: #666;">Check back later or join Discord to suggest an event!</div>
-                  </div>
-                `;
-        }
+        bannerEl.innerHTML = `
+          <a
+            href="discord.html#events-widget"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              flex-wrap: wrap;
+              padding: 10px 14px;
+              background: rgba(88, 101, 242, 0.14);
+              border: 1px solid rgba(88, 101, 242, 0.4);
+              border-left: 3px solid ${accentBorder};
+              border-radius: 8px;
+              text-decoration: none;
+              transition: background 0.2s ease, border-color 0.2s ease;
+            "
+            onmouseover="this.style.background='rgba(88, 101, 242, 0.22)'; this.style.borderColor='rgba(88, 101, 242, 0.7)';"
+            onmouseout="this.style.background='rgba(88, 101, 242, 0.14)'; this.style.borderColor='rgba(88, 101, 242, 0.4)';"
+          >
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; flex-wrap: wrap;">
+              <span class="event-badge ${badgeClass}">${badgeText}</span>
+              <div style="min-width: 0;">
+                <div style="color: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.25;">
+                  ${escapeHtml(ev.name)}${extraCount}
+                </div>
+                <div style="color: #a5b4fc; font-size: 0.78rem; margin-top: 2px;">
+                  📅 ${formattedTime} • ${relativeTime}
+                </div>
+              </div>
+            </div>
+            <span style="color: #818cf8; font-size: 0.8rem; font-weight: 700; white-space: nowrap;">
+              Details →
+            </span>
+          </a>
+        `;
+        bannerEl.style.display = "block";
       }
 
       let lastDiscordWidgetData = null;
@@ -1675,7 +1617,7 @@
             }
           });
           if (vcHtml !== "") {
-            vcContainer.innerHTML = `<div class="info-label" style="margin: 20px 0 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 15px;">Active Voice Channels</div>${vcHtml}`;
+            vcContainer.innerHTML = `<div class="info-label" style="margin-bottom: 10px;">Active Voice Channels</div>${vcHtml}`;
           } else {
             vcContainer.innerHTML = "";
           }
