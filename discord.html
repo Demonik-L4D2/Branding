@@ -806,16 +806,20 @@
               <div
                 style="
                   color: #5865f2;
-                  font-size: 0.9rem;
+                  font-size: 0.82rem;
                   text-transform: uppercase;
                   font-weight: bold;
-                  letter-spacing: 1px;
+                  letter-spacing: 0.8px;
                   display: flex;
                   align-items: center;
-                  gap: 8px;
+                  gap: 7px;
+                  white-space: nowrap;
                 "
               >
-                <div class="status-dot discord-dot" style="display: none"></div>
+                <div
+                  class="status-dot discord-dot"
+                  style="display: none; flex-shrink: 0"
+                ></div>
                 Official Discord Server
               </div>
             </div>
@@ -824,23 +828,42 @@
             </button>
           </div>
 
-          <div class="widget-info">
+          <div
+            class="widget-info"
+            style="
+              grid-template-columns: repeat(3, 1fr);
+              gap: 10px;
+              margin-top: 16px;
+              padding-top: 16px;
+              border-top: 1px solid rgba(255, 255, 255, 0.08);
+            "
+          >
             <div>
               <div class="info-label">Current Status</div>
-              <div class="info-value discord-status-text">Loading...</div>
+              <div
+                class="info-value discord-status-text"
+                style="font-size: 1.25rem; white-space: nowrap"
+              >
+                Loading...
+              </div>
             </div>
             <div style="text-align: center">
               <div class="info-label">In-Game</div>
               <div
                 class="info-value discord-gaming-count"
-                style="color: #c084fc"
+                style="color: #c084fc; font-size: 1.25rem; white-space: nowrap"
               >
                 --
               </div>
             </div>
             <div style="text-align: right">
               <div class="info-label">Online</div>
-              <div class="info-value discord-count">--</div>
+              <div
+                class="info-value discord-count"
+                style="font-size: 1.25rem; white-space: nowrap"
+              >
+                --
+              </div>
             </div>
           </div>
 
