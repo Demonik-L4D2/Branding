@@ -814,6 +814,29 @@
                 </div>
               </div>
 
+              <div
+                id="server-scroll-bar"
+                class="info-label"
+                style="
+                  display: none;
+                  margin: 0 0 8px 0;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span>Active Survivors</span>
+                <span
+                  id="server-scroll-hint"
+                  style="
+                    font-size: 0.75rem;
+                    color: #888;
+                    text-transform: none;
+                    font-weight: normal;
+                  "
+                  >Scroll to browse</span
+                >
+              </div>
+
               <div class="player-list" id="player-list">
                 <div
                   style="
@@ -1009,13 +1032,14 @@
               >
                 <span>Community Activity</span>
                 <span
+                  id="discord-scroll-hint"
                   style="
                     font-size: 0.75rem;
                     color: #888;
                     text-transform: none;
                     font-weight: normal;
                   "
-                  >Live Gaming &amp; Online</span
+                  >Scroll to browse</span
                 >
               </div>
 
@@ -1376,7 +1400,17 @@
 
           countEl.innerText = `${count}/${max}`;
 
+          const serverScrollBar = document.getElementById("server-scroll-bar");
+          const serverScrollHint = document.getElementById("server-scroll-hint");
+
           if (players.length > 0) {
+            if (serverScrollBar) serverScrollBar.style.display = "flex";
+            if (serverScrollHint) {
+              serverScrollHint.innerText =
+                players.length > 5
+                  ? `${players.length} in-game • Scroll to browse`
+                  : "In-Game Now";
+            }
             listEl.innerHTML = players
               .map(
                 (p) => `
@@ -1388,6 +1422,7 @@
               )
               .join("");
           } else {
+            if (serverScrollBar) serverScrollBar.style.display = "none";
             listEl.innerHTML =
               '<div style="padding:15px; text-align:center; color:#888;">The server is currently empty.</div>';
           }
@@ -1414,6 +1449,8 @@
           countEl.innerText = "0/20";
           dotEl.style.backgroundColor = "#dc2626"; // Red
           dotEl.style.boxShadow = "0 0 10px #dc2626";
+          const offlineScrollBar = document.getElementById("server-scroll-bar");
+          if (offlineScrollBar) offlineScrollBar.style.display = "none";
           listEl.innerHTML = `
                   <div class="offline-msg">
                     Server may be offline, start the Discord Bot to sync status.
@@ -1699,9 +1736,16 @@
             ];
             const displayMembers = prioritized;
 
-            widgetList.innerHTML =
-              displayMembers
-                .map((m) => {
+            const scrollHint = document.getElementById("discord-scroll-hint");
+            if (scrollHint) {
+              scrollHint.innerText =
+                displayMembers.length > 0
+                  ? `${displayMembers.length} online • Scroll to browse`
+                  : "Live Gaming & Online";
+            }
+
+            widgetList.innerHTML = displayMembers
+              .map((m) => {
                   let statusColor = "#10b981";
                   if (m.status === "idle") statusColor = "#f59e0b";
                   if (m.status === "dnd") statusColor = "#ef4444";
@@ -1751,8 +1795,7 @@
                     </div>
                   `;
                 })
-                .join("") +
-              `<div style="flex-shrink: 0; text-align: center; font-size: 0.78rem; color: #71717a; padding: 10px 0 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto;">Showing ${displayMembers.length} online • Scroll to browse</div>`;
+                .join("");
           } else {
             widgetList.innerHTML =
               '<div style="padding:15px; text-align:center; color:#888;">No members currently online.</div>';

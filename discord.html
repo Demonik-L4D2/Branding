@@ -897,13 +897,14 @@
           >
             <span>Community Activity</span>
             <span
+              id="discord-scroll-hint"
               style="
                 font-size: 0.75rem;
                 color: #888;
                 text-transform: none;
                 font-weight: normal;
               "
-              >Live Gaming & Online</span
+              >Scroll to browse</span
             >
           </div>
 
@@ -950,6 +951,29 @@
             >
               Refresh
             </button>
+          </div>
+
+          <div
+            id="events-scroll-bar"
+            class="info-label"
+            style="
+              display: none;
+              margin: 0 0 10px 0;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <span>Upcoming Schedule</span>
+            <span
+              id="events-scroll-hint"
+              style="
+                font-size: 0.75rem;
+                color: #888;
+                text-transform: none;
+                font-weight: normal;
+              "
+              >Scroll to browse</span
+            >
           </div>
 
           <div
@@ -1367,9 +1391,16 @@
             ];
             const displayMembers = prioritized;
 
-            widgetList.innerHTML =
-              displayMembers
-                .map((m) => {
+            const scrollHint = document.getElementById("discord-scroll-hint");
+            if (scrollHint) {
+              scrollHint.innerText =
+                displayMembers.length > 0
+                  ? `${displayMembers.length} online • Scroll to browse`
+                  : "Live Gaming & Online";
+            }
+
+            widgetList.innerHTML = displayMembers
+              .map((m) => {
                   let statusColor = "#10b981"; // online green
                   if (m.status === "idle") statusColor = "#f59e0b"; // idle amber
                   if (m.status === "dnd") statusColor = "#ef4444"; // dnd red
@@ -1419,8 +1450,7 @@
                     </div>
                   `;
                 })
-                .join("") +
-              `<div style="flex-shrink: 0; text-align: center; font-size: 0.78rem; color: #71717a; padding: 10px 0 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto;">Showing ${displayMembers.length} online • Scroll to browse</div>`;
+                .join("");
           } else {
             widgetList.innerHTML =
               '<div style="padding:15px; text-align:center; color:#888;">No members currently online.</div>';
@@ -1627,7 +1657,20 @@
 
       function renderDiscordEvents(discordEvents) {
         const eventsListEl = document.getElementById("events-list");
+        const eventsScrollBar = document.getElementById("events-scroll-bar");
+        const eventsScrollHint = document.getElementById("events-scroll-hint");
         if (!eventsListEl) return;
+
+        if (eventsScrollBar) {
+          if (discordEvents.length > 1) {
+            eventsScrollBar.style.display = "flex";
+            if (eventsScrollHint) {
+              eventsScrollHint.innerText = `${discordEvents.length} events • Scroll to browse`;
+            }
+          } else {
+            eventsScrollBar.style.display = "none";
+          }
+        }
 
         if (discordEvents.length > 0) {
           eventsListEl.innerHTML = discordEvents
