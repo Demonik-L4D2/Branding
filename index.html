@@ -1688,39 +1688,58 @@
           if (data.members && data.members.length > 0) {
             // Categorize members
             const l4d2Players = [];
+            const top10Members = [];
             const otherGamers = [];
             const justOnline = [];
+            let totalInGame = 0;
 
             data.members.forEach((m) => {
               if (m.channel_id) return;
-              if (m.game && m.game.name) {
-                const gLower = m.game.name.toLowerCase();
-                if (gLower.includes("left 4 dead") || gLower.includes("l4d")) {
-                  l4d2Players.push(m);
-                } else {
-                  otherGamers.push(m);
-                }
+              const hasGame = Boolean(m.game && m.game.name);
+              const gLower = hasGame ? m.game.name.toLowerCase() : "";
+              const isL4D =
+                gLower.includes("left 4 dead") || gLower.includes("l4d");
+
+              if (hasGame) totalInGame++;
+
+              if (isL4D) {
+                l4d2Players.push(m);
+              } else if (isTop10DiscordMember(m)) {
+                top10Members.push(m);
+              } else if (hasGame) {
+                otherGamers.push(m);
               } else {
                 justOnline.push(m);
               }
             });
 
             const gamingCountEls = document.querySelectorAll(".discord-gaming-count");
-            const totalInGame = l4d2Players.length + otherGamers.length;
             gamingCountEls.forEach((el) => (el.innerText = `${totalInGame} Playing`));
 
+            top10Members.sort(() => Math.random() - 0.5);
             otherGamers.sort(() => Math.random() - 0.5);
             justOnline.sort(() => Math.random() - 0.5);
 
-            // Float Top 10 role holders to the front within each category
-            const byTop10 = (a, b) =>
-              (isTop10DiscordMember(b) ? 1 : 0) -
-              (isTop10DiscordMember(a) ? 1 : 0);
-            l4d2Players.sort(byTop10);
-            otherGamers.sort(byTop10);
-            justOnline.sort(byTop10);
+            // Float Top 10 L4D2 players first, and sort Top 10 members by activity/online status
+            l4d2Players.sort(
+              (a, b) =>
+                (isTop10DiscordMember(b) ? 1 : 0) -
+                (isTop10DiscordMember(a) ? 1 : 0),
+            );
+            const activityRank = (m) => {
+              if (m.game && m.game.name) return 3;
+              if (m.status === "online") return 2;
+              if (m.status === "idle") return 1;
+              return 0;
+            };
+            top10Members.sort((a, b) => activityRank(b) - activityRank(a));
 
-            const prioritized = [...l4d2Players, ...otherGamers, ...justOnline];
+            const prioritized = [
+              ...l4d2Players,
+              ...top10Members,
+              ...otherGamers,
+              ...justOnline,
+            ];
             const displayMembers = prioritized.slice(0, 7);
 
             widgetList.innerHTML =
