@@ -436,6 +436,14 @@
         flex: 1;
         display: flex;
         flex-direction: column;
+        max-height: 410px;
+        overflow-y: auto;
+        padding-right: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(88, 101, 242, 0.5) rgba(255, 255, 255, 0.05);
+      }
+      #discord-widget #discord-player-list .player-item {
+        flex-shrink: 0;
       }
       @media (max-width: 820px) {
         .portal-columns {
@@ -788,7 +796,7 @@
               <div class="widget-header">
                 <div class="status-badge">
                   <div class="status-dot" id="status-dot"></div>
-                  <span>Server Status</span>
+                  <span>Demonik Server Status</span>
                 </div>
                 <button class="refresh-btn" onclick="fetchServerData()">
                   Refresh
@@ -1689,7 +1697,7 @@
               ...otherGamers,
               ...justOnline,
             ];
-            const displayMembers = prioritized.slice(0, 7);
+            const displayMembers = prioritized;
 
             widgetList.innerHTML =
               displayMembers
@@ -1744,9 +1752,7 @@
                   `;
                 })
                 .join("") +
-              (data.presence_count > displayMembers.length
-                ? `<div style="text-align: center; font-size: 0.78rem; color: #71717a; padding: 10px 0 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto;">And ${data.presence_count - displayMembers.length} more online • Shuffled on refresh</div>`
-                : "");
+              `<div style="flex-shrink: 0; text-align: center; font-size: 0.78rem; color: #71717a; padding: 10px 0 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto;">Showing ${displayMembers.length} online • Scroll to browse</div>`;
           } else {
             widgetList.innerHTML =
               '<div style="padding:15px; text-align:center; color:#888;">No members currently online.</div>';
