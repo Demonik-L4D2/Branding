@@ -875,7 +875,7 @@
                 class="widget-header"
                 style="
                   justify-content: flex-start;
-                  gap: 15px;
+                  gap: 12px;
                   border-bottom: none;
                   margin-bottom: 0;
                   padding-bottom: 0;
@@ -883,8 +883,8 @@
               >
                 <div
                   style="
-                    width: 60px;
-                    height: 60px;
+                    width: 48px;
+                    height: 48px;
                     border-radius: 8px;
                     border: 2px solid #5865f2;
                     background: #5865f2;
@@ -897,8 +897,8 @@
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="36"
-                    height="36"
+                    width="28"
+                    height="28"
                     viewBox="0 0 24 24"
                     fill="white"
                   >
@@ -907,11 +907,11 @@
                     />
                   </svg>
                 </div>
-                <div style="flex-grow: 1">
+                <div style="flex-grow: 1; min-width: 0">
                   <div
                     style="
                       font-family: &quot;Oswald&quot;, sans-serif;
-                      font-size: 1.5rem;
+                      font-size: 1.4rem;
                       color: #fff;
                       letter-spacing: 1px;
                       text-shadow: 0 0 10px rgba(88, 101, 242, 0.3);
@@ -923,13 +923,13 @@
                   <div
                     style="
                       color: #5865f2;
-                      font-size: 0.82rem;
+                      font-size: 0.78rem;
                       text-transform: uppercase;
                       font-weight: bold;
-                      letter-spacing: 0.8px;
+                      letter-spacing: 0.6px;
                       display: flex;
                       align-items: center;
-                      gap: 7px;
+                      gap: 6px;
                       white-space: nowrap;
                     "
                   >
@@ -940,7 +940,11 @@
                     Official Discord Server
                   </div>
                 </div>
-                <button class="refresh-btn" onclick="fetchDiscordData()">
+                <button
+                  class="refresh-btn"
+                  style="flex-shrink: 0"
+                  onclick="fetchDiscordData()"
+                >
                   Refresh
                 </button>
               </div>
@@ -956,7 +960,7 @@
                 "
               >
                 <div>
-                  <div class="info-label">Current Status</div>
+                  <div class="info-label">Status</div>
                   <div
                     class="info-value discord-status-text"
                     style="font-size: 1.25rem; white-space: nowrap"
