@@ -5,8 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>20-Player Left 4 Dead 2 Co-op Community</strong><br />
-  <sub>High-chaos, stable survival with curated custom campaigns, monthly leaderboards, and weekly events.</sub>
+  <img src="assets/img/readme/features-strip.svg" alt="20-Player Coop // Exclusive Mods // Custom Maps // Server Events" width="760" />
 </p>
 
 <p align="center">
@@ -23,8 +22,13 @@
 </p>
 
 <p align="center">
-  <strong>Ready to play?</strong> Join the <a href="https://steamcommunity.com/groups/DemonikLFD2"><strong>Steam Group</strong></a> to connect directly from the Left 4 Dead 2 main menu,<br />
-  and subscribe to our <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3681622958"><strong>Official Workshop Collection</strong></a> beforehand to avoid missing-map errors.
+  <a href="https://demonik-l4d2.com">
+    <img src="assets/img/readme/cta-play.svg" alt="Ready to Play? Jump Into the 20-Player Chaos — Connect Now" width="860" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>First time joining? Subscribe to our <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3681622958"><strong>Official Workshop Collection</strong></a> beforehand to avoid missing-map errors.</sub>
 </p>
 
 <p align="center">
