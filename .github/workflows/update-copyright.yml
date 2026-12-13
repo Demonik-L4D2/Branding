@@ -1,0 +1,79 @@
+name: Update Copyright Year
+
+on:
+  schedule:
+    # Run every January 1st at 00:00 CST (06:00 UTC)
+    - cron: "0 6 1 1 *"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Optional 4-digit copyright year override (defaults to current America/Chicago year)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-copyright:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update copyright years
+        id: update
+        env:
+          INPUT_YEAR: ${{ github.event.inputs.year }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import glob
+          import os
+          import re
+          from zoneinfo import ZoneInfo
+
+          year = os.environ.get("INPUT_YEAR", "").strip()
+          if not year:
+              year = str(datetime.datetime.now(ZoneInfo("America/Chicago")).year)
+
+          if not re.fullmatch(r"\d{4}", year):
+              raise ValueError(f"Invalid year: {year!r}")
+
+          targets = [
+              (sorted(glob.glob("*.html")), re.compile(r"(&copy;\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik L4D2 Server)")),
+              (["README.md"], re.compile(r"(©\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik Coop-20)")),
+              (["LICENSE"], re.compile(r"(Copyright \(c\)\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik-L4D2)")),
+          ]
+
+          changed_files = []
+          for paths, pattern in targets:
+              for path in paths:
+                  if not os.path.exists(path):
+                      continue
+                  with open(path, "r", encoding="utf-8", newline="") as f:
+                      content = f.read()
+                  updated, count = pattern.subn(rf"\g<1>{year}\g<2>", content)
+                  if count > 0 and updated != content:
+                      with open(path, "w", encoding="utf-8", newline="") as f:
+                          f.write(updated)
+                      changed_files.append(path)
+                      print(f"Updated {path} ({count} match)")
+
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as f:
+                  f.write(f"year={year}\n")
+                  f.write(f"changed={'true' if changed_files else 'false'}\n")
+          PY
+
+      - name: Commit and push if changed
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update copyright year to ${{ steps.update.outputs.year }}"
+            git push
+          fi

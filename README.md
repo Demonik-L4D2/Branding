@@ -12,6 +12,7 @@ Official GitHub Pages site (`demonik-l4d2.com`) and Left 4 Dead 2 in-game MOTD /
 
 ```text
 Branding/
+├── .github/workflows/update-copyright.yml                 # Yearly copyright auto-updater (Jan 1)
 ├── index.html, discord.html, maps.html, stats.html, ...   # Public website pages
 ├── banner.html                                            # L4D2 server host banner (/left4dead2/host.txt)
 ├── motd.html                                              # L4D2 server MOTD page (/left4dead2/motd.txt)
