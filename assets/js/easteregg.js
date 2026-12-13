@@ -3,7 +3,7 @@ const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft',
 let konamiIndex = 0;
 
 function playEerieSound() {
-  const audio = new Audio('mega_mob_incoming.wav');
+  const audio = new Audio('assets/audio/mega_mob_incoming.wav');
   audio.volume = 0.8;
   audio.play().catch(e => {
       console.warn("Could not play horde audio:", e);

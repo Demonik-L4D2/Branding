@@ -1,29 +1,42 @@
-# Demonik Coop‑20
+# Demonik Coop-20
 
-Welcome to the **Demonik Coop‑20** community! 🎉
+[![Website](https://img.shields.io/badge/Website-demonik--l4d2.com-e50914?style=for-the-badge)](https://demonik-l4d2.com)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/wGU8ndUCh7)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-🚀 **Join our Discord** – all the details you need to connect to the server, get support, and stay updated are available there.
-
-[![Discord](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaY8tSQDP8uH31XlTYDlIpHkB0Yri8IZisaQ&s)](https://discord.gg/wGU8ndUCh7)
-
----
-
-## About the Server
-
-Demonik Coop‑20 is a modern **Left 4 Dead 2** co‑op server focused on fun, community, and smooth gameplay. We host regular events, custom maps, and a friendly environment for both newcomers and veterans.
-
-> **All connection information, server rules, and community events are posted in our Discord.**
-
-## Quick Start
-
-1. Click the Discord badge above to join our community.
-2. Look for the `#server‑info` channel for the latest IP/port and connection instructions.
-3. Follow the `#rules` and enjoy the game!
+Official GitHub Pages site (`demonik-l4d2.com`) and Left 4 Dead 2 in-game MOTD / host banner assets for the **Demonik Coop-20** community.
 
 ---
 
-_This repository contains the branding assets (HTML banners, images, etc.) used on the server’s website and MOTD. Feel free to use them if you host a related community._
+## Repository Structure
+
+```text
+Branding/
+├── index.html, discord.html, maps.html, stats.html, ...   # Public website pages
+├── banner.html                                            # L4D2 server host banner (/left4dead2/host.txt)
+├── motd.html                                              # L4D2 server MOTD page (/left4dead2/motd.txt)
+├── host.jpg                                               # Host banner image (605x121) & bot icon
+├── motd.jpg                                               # MOTD / site background image (1920x1080)
+├── favicon.ico                                            # Root browser favicon
+├── CNAME                                                  # Custom domain: demonik-l4d2.com
+├── assets/
+│   ├── audio/mega_mob_incoming.wav                        # Easter egg horde sound
+│   ├── icons/                                             # PNG favicons & Apple touch icon
+│   ├── img/discord-banner.jpg                             # OpenGraph / Discord share preview (1200x630)
+│   └── js/easteregg.js                                    # Konami-code easter egg script
+└── templates/
+    └── steam-workshop-collection.bbcode.txt               # Steam Workshop collection BBCode template
+```
 
 ---
 
-© 2026 Demonik Coop‑20 – All assets are licensed under the MIT License.
+## Updating L4D2 Server Banners
+
+The game server points directly to root URLs (`http://demonik-l4d2.com/banner.html` and `http://demonik-l4d2.com/motd.html`):
+
+- **`host.jpg`** (`605×121` JPEG) — keep exact filename and path at root (`banner.html` and Coach Bot reference it).
+- **`motd.jpg`** (`1920×1080` JPEG) — keep exact filename and path at root (`motd.html` and site backgrounds reference it; keep compressed under ~1 MB for fast in-game loading).
+
+---
+
+© 2026 Demonik Coop-20 — MIT License.
