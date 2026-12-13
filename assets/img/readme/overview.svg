@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="100%" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <radialGradient id="top-glow" cx="0.5" cy="0" r="0.65">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#e50914" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="858" height="174" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="858" height="174" rx="10" fill="url(#card-bg)" stroke="#2b2b2b" stroke-width="1"/>
+  <g clip-path="url(#card-clip)">
+    <rect x="1" y="1" width="858" height="174" fill="url(#top-glow)"/>
+    <rect x="0" y="0" width="860" height="3.5" fill="#e50914"/>
+  </g>
+
+  <line x1="287" y1="30" x2="287" y2="146" stroke="#262626" stroke-width="1"/>
+  <line x1="573" y1="30" x2="573" y2="146" stroke="#262626" stroke-width="1"/>
+
+  <!-- Column 1: 20-Player Co-op -->
+  <g>
+    <circle cx="144" cy="48" r="17" fill="#e50914" fill-opacity="0.12" stroke="#e50914" stroke-opacity="0.45" stroke-width="1"/>
+    <g transform="translate(135, 39)" fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15v-1.5a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3V15"/>
+      <circle cx="7" cy="5.5" r="2.5"/>
+      <path d="M16 15v-1.5a2.8 2.8 0 0 0-2-2.7" stroke="#e50914"/>
+      <path d="M12.5 3.1a2.5 2.5 0 0 1 0 4.8" stroke="#e50914"/>
+    </g>
+    <text x="144" y="98" text-anchor="middle" fill="#f5f5f5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">20-PLAYER CO-OP</text>
+    <text x="144" y="122" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">High-chaos, stable survival tuned</text>
+    <text x="144" y="140" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">for large squads &amp; custom SI</text>
+  </g>
+
+  <!-- Column 2: Curated Campaigns -->
+  <g>
+    <circle cx="430" cy="48" r="17" fill="#e50914" fill-opacity="0.12" stroke="#e50914" stroke-opacity="0.45" stroke-width="1"/>
+    <g transform="translate(421, 39)" fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="1,4 6,2 12,4 17,2 17,14 12,16 6,14 1,16"/>
+      <line x1="6" y1="2" x2="6" y2="14" stroke="#e50914"/>
+      <line x1="12" y1="4" x2="12" y2="16" stroke="#e50914"/>
+    </g>
+    <text x="430" y="98" text-anchor="middle" fill="#f5f5f5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">CURATED CAMPAIGNS</text>
+    <text x="430" y="122" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Hand-picked custom maps bundled</text>
+    <text x="430" y="140" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">in one Steam Workshop pack</text>
+  </g>
+
+  <!-- Column 3: Monthly Leaderboards -->
+  <g>
+    <circle cx="716" cy="48" r="17" fill="#e50914" fill-opacity="0.12" stroke="#e50914" stroke-opacity="0.45" stroke-width="1"/>
+    <g transform="translate(707, 39)" fill="none" stroke="#f5f5f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3h8v4.5a4 4 0 0 1-8 0V3z"/>
+      <path d="M5 4.5H2.8a1.3 1.3 0 0 0 0 2.6H5" stroke="#e50914"/>
+      <path d="M13 4.5h2.2a1.3 1.3 0 0 1 0 2.6H13" stroke="#e50914"/>
+      <line x1="9" y1="11.5" x2="9" y2="15"/>
+      <line x1="6" y1="15" x2="12" y2="15"/>
+    </g>
+    <text x="716" y="98" text-anchor="middle" fill="#f5f5f5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">MONTHLY LEADERBOARDS</text>
+    <text x="716" y="122" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Resets the 1st of every month —</text>
+    <text x="716" y="140" text-anchor="middle" fill="#a0a0a0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">Top 10 earn the @TOP 10 role</text>
+  </g>
+</svg>

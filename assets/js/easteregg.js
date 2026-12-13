@@ -1,6 +1,7 @@
 // KONAMI CODE EASTER EGG
 const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let konamiIndex = 0;
+let isTriggered = false;
 
 function playEerieSound() {
   const audio = new Audio('assets/audio/mega_mob_incoming.wav');
@@ -11,6 +12,8 @@ function playEerieSound() {
 }
 
 function triggerEasterEgg() {
+    if (isTriggered) return;
+    isTriggered = true;
     playEerieSound();
     
     const overlay = document.createElement('div');
@@ -83,7 +86,11 @@ function triggerEasterEgg() {
 
     setTimeout(() => {
       sessionStorage.setItem('hordeUnlocked', 'true');
-      window.location.href = 'lore.html';
+      if (window.location.pathname.endsWith('/lore.html') || window.location.pathname === 'lore.html') {
+        window.location.reload();
+      } else {
+        window.location.href = 'lore.html';
+      }
     }, 4000);
 }
 
@@ -94,6 +101,10 @@ function handleInput(input) {
       triggerEasterEgg();
       konamiIndex = 0;
     }
+  } else if (konamiIndex === 2 && input === 'ArrowUp') {
+    konamiIndex = 2;
+  } else if (input === konamiCode[0]) {
+    konamiIndex = 1;
   } else {
     konamiIndex = 0;
   }
@@ -101,6 +112,7 @@ function handleInput(input) {
 
 // Keyboard support
 document.addEventListener('keydown', (e) => {
+  if (e.repeat) return;
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   handleInput(key);
 });
