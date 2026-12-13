@@ -41,9 +41,9 @@ jobs:
               raise ValueError(f"Invalid year: {year!r}")
 
           targets = [
-              (sorted(glob.glob("*.html")), re.compile(r"(&copy;\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik L4D2 Server)")),
+              (sorted(glob.glob("site/*.html")), re.compile(r"(&copy;\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik L4D2 Server)")),
               (["README.md"], re.compile(r"(©\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik Coop-20)")),
-              (["LICENSE"], re.compile(r"(Copyright \(c\)\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik-L4D2)")),
+              (["LICENSE", "NOTICE"], re.compile(r"(Copyright \(c\)\s+)\d{4}(?:[-–]\d{4})?(\s+Demonik-L4D2)")),
           ]
 
           changed_files = []
