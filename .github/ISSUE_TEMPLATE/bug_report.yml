@@ -1,0 +1,57 @@
+name: Website Bug Report
+description: Report a broken link, layout glitch, or widget issue on demonik-l4d2.com
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a website bug! For L4D2 server issues, crashes, or ban appeals, please reach out on [Discord](https://discord.gg/wGU8ndUCh7).
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Affected Page
+      description: Which page on demonik-l4d2.com has the issue?
+      options:
+        - Home (index.html)
+        - Custom Maps (maps.html)
+        - Stats / Leaderboards (stats.html)
+        - Steam Group (steam.html)
+        - Discord (discord.html)
+        - Support (support.html)
+        - Lore (lore.html)
+        - 404 Page (404.html)
+        - Legal (tos.html / privacy.html)
+        - Site-wide (Header / Footer / CSS)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe what went wrong and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click or scroll to '...'
+        3. See error / broken layout
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Device
+      placeholder: "e.g. Chrome 131 on Windows 11, Safari on iPhone 15"
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or Console Errors
+      description: Paste any browser console errors or drag-and-drop screenshots here.

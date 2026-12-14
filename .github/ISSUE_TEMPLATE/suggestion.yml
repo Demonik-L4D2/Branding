@@ -1,0 +1,31 @@
+name: Website Suggestion
+description: Propose a UI improvement, content update, or new feature for demonik-l4d2.com
+title: "[Suggestion]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make **demonik-l4d2.com** better? Share it below! *(Custom L4D2 map requests belong in `#suggest-maps` on Discord.)*
+
+  - type: input
+    id: area
+    attributes:
+      label: Page or Area
+      placeholder: "e.g. Leaderboards page, mobile navbar, Discord widget"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Suggestion Summary
+      description: What would you like to add or improve, and how does it help players?
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Mockups
+      description: Optional references, examples, or screenshots.
