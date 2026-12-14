@@ -1,0 +1,118 @@
+name: Validate Site
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML, asset links, SVGs, and protected endpoints
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+
+          SITE_DIR = "site"
+          VOID_TAGS = {
+              "area", "base", "br", "col", "embed", "hr", "img",
+              "input", "link", "meta", "param", "source", "track", "wbr",
+          }
+
+          errors = []
+
+          protected = [
+              ".nojekyll", "CNAME", "favicon.ico", "host.jpg", "motd.jpg",
+              "banner.html", "motd.html", "index.html", "404.html",
+          ]
+          for item in protected:
+              path = os.path.join(SITE_DIR, item)
+              if not os.path.exists(path):
+                  errors.append(f"Missing protected file: {path}")
+
+          cname_path = os.path.join(SITE_DIR, "CNAME")
+          if os.path.exists(cname_path):
+              cname = open(cname_path, encoding="utf-8").read().strip()
+              if cname != "demonik-l4d2.com":
+                  errors.append(f"Unexpected site/CNAME value: {cname!r}")
+
+          class SiteHTMLValidator(HTMLParser):
+              def __init__(self, filename):
+                  super().__init__()
+                  self.filename = filename
+                  self.stack = []
+                  self.refs = []
+
+              def handle_starttag(self, tag, attrs):
+                  attr_map = dict(attrs)
+                  for attr in ("src", "href"):
+                      val = attr_map.get(attr)
+                      if val:
+                          self.refs.append((self.getpos()[0], val))
+                  if tag not in VOID_TAGS:
+                      self.stack.append((tag, self.getpos()[0]))
+
+              def handle_endtag(self, tag):
+                  if tag in VOID_TAGS:
+                      return
+                  if self.stack and self.stack[-1][0] == tag:
+                      self.stack.pop()
+                  else:
+                      top = self.stack[-1] if self.stack else None
+                      errors.append(
+                          f"{self.filename}:{self.getpos()[0]}: unexpected </{tag}> (stack top={top})"
+                      )
+
+          html_files = sorted(glob.glob(os.path.join(SITE_DIR, "*.html")))
+          if not html_files:
+              errors.append("No HTML files found in site/")
+
+          for html_path in html_files:
+              text = open(html_path, encoding="utf-8").read()
+              parser = SiteHTMLValidator(html_path)
+              parser.feed(text)
+              if parser.stack:
+                  errors.append(f"{html_path}: unclosed HTML tags {parser.stack}")
+              for line_no, ref in parser.refs:
+                  if ref.startswith(("http://", "https://", "//", "mailto:", "steam://", "#")):
+                      continue
+                  rel = "index.html" if ref == "/" else ref.lstrip("/")
+                  target = os.path.join(SITE_DIR, rel)
+                  if not os.path.exists(target):
+                      errors.append(f"{html_path}:{line_no}: missing local ref {ref!r}")
+
+          for svg_path in sorted(glob.glob("docs/readme/*.svg")):
+              try:
+                  ET.parse(svg_path)
+              except Exception as exc:
+                  errors.append(f"{svg_path}: invalid SVG XML ({exc})")
+
+          if os.path.exists("README.md"):
+              readme = open("README.md", encoding="utf-8").read()
+              for ref in re.findall(r'(?:src|href)="([^"]+)"', readme):
+                  if ref.startswith(("http://", "https://", "#")):
+                      continue
+                  if not os.path.exists(ref):
+                      errors.append(f"README.md: missing local ref {ref!r}")
+
+          if errors:
+              print("Site validation FAILED:")
+              for err in errors:
+                  print(f"  - {err}")
+              sys.exit(1)
+
+          print(f"Validated {len(html_files)} HTML pages and all protected/README assets with 0 errors.")
+          PY

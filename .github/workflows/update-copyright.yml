@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update-copyright:
@@ -67,13 +68,25 @@ jobs:
                   f.write(f"changed={'true' if changed_files else 'false'}\n")
           PY
 
-      - name: Commit and push if changed
+      - name: Open PR if changed
         if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YEAR: ${{ steps.update.outputs.year }}
         run: |
+          BRANCH="chore/copyright-year-${YEAR}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update copyright year to ${{ steps.update.outputs.year }}"
-            git push
+            git commit -m "chore: update copyright year to ${YEAR}"
+            git push -f origin "$BRANCH"
+            if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+              gh pr create \
+                --base main \
+                --head "$BRANCH" \
+                --title "chore: update copyright year to ${YEAR}" \
+                --body "Automated annual copyright year update to ${YEAR} across \`site/*.html\`, \`README.md\`, \`LICENSE\`, and \`NOTICE\`."
+            fi
           fi
