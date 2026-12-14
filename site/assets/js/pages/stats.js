@@ -1,6 +1,16 @@
 const LEADERBOARD_API =
   "https://firestore.googleapis.com/v1/projects/discord-bot-482803/databases/(default)/documents/server_status/latest";
 
+function escapeHtml(text) {
+  if (text === null || text === undefined) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 async function fetchLeaderboardData() {
   const weeklyEl = document.getElementById("weekly-leaderboard");
   const monthlyEl = document.getElementById("monthly-leaderboard");
@@ -40,7 +50,7 @@ async function fetchLeaderboardData() {
             <div class="player-item" style="display: flex; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05);">
               <div style="display: flex; gap: 15px; align-items: center;">
                 <span style="font-family: 'Oswald', sans-serif; font-size: 1.2rem; width: 25px; text-align: center; ${rankStyle}">#${index + 1}</span>
-                <span style="font-weight: 500; font-size: 1.05rem;">${name}</span>
+                <span style="font-weight: 500; font-size: 1.05rem;">${escapeHtml(name)}</span>
               </div>
               <span style="color: var(--accent-color); font-family: 'Oswald', sans-serif; font-size: 1.1rem;">${parsedPoints.toLocaleString()} PTS</span>
             </div>

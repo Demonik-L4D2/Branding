@@ -154,10 +154,11 @@ async function fetchServerData() {
     }
 
     const mapUrl = fields.map_url ? fields.map_url.stringValue : null;
-    if (mapUrl) {
+    const safeMapUrl = safeUrl(mapUrl);
+    if (safeMapUrl) {
       const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px; vertical-align: baseline; opacity: 0.8;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
 
-      mapEl.innerHTML = `<a href="${mapUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; border-bottom: 1px solid var(--accent-color); padding-bottom: 2px; transition: all 0.3s ease; pointer-events: auto; display: inline-flex; align-items: center; text-shadow: 0 0 10px rgba(229, 9, 20, 0.3);">${friendlyMap}${linkIcon}</a>`;
+      mapEl.innerHTML = `<a href="${safeMapUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; border-bottom: 1px solid var(--accent-color); padding-bottom: 2px; transition: all 0.3s ease; pointer-events: auto; display: inline-flex; align-items: center; text-shadow: 0 0 10px rgba(229, 9, 20, 0.3);">${escapeHtml(friendlyMap)}${linkIcon}</a>`;
 
       const mapLink = mapEl.querySelector("a");
       if (mapLink) {
@@ -208,7 +209,7 @@ async function fetchServerData() {
         .map(
           (p) => `
               <div class="player-item">
-                <span style="max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${p}</span>
+                <span style="max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(p)}</span>
                 <span style="color:#16a34a; font-size:0.7rem; font-weight:bold; align-self:center;">ONLINE</span>
               </div>
             `,
@@ -222,9 +223,10 @@ async function fetchServerData() {
 
     const graphContainer = document.getElementById("graph-container");
     const graphImg = document.getElementById("activity-graph");
-    if (fields.chart_url && fields.chart_url.stringValue) {
+    const rawChartUrl = fields.chart_url?.stringValue?.trim();
+    if (rawChartUrl && /^https?:\/\//i.test(rawChartUrl)) {
       const cacheBuster = `?t=${new Date().getTime()}`;
-      graphImg.src = fields.chart_url.stringValue + cacheBuster;
+      graphImg.src = rawChartUrl + cacheBuster;
       graphContainer.style.display = "block";
     } else {
       if (graphContainer) graphContainer.style.display = "none";
@@ -248,16 +250,6 @@ async function fetchServerData() {
   } finally {
     if (btn) btn.innerText = "REFRESH";
   }
-}
-
-function escapeHtml(text) {
-  if (!text) return "";
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 }
 
 function renderEventBanner(discordEvents) {

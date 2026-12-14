@@ -1,6 +1,34 @@
 const MAPS_API_URL =
   "https://firestore.googleapis.com/v1/projects/discord-bot-482803/databases/(default)/documents/server_status/latest";
 
+function escapeHtml(text) {
+  if (text === null || text === undefined) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function safeUrl(url, fallback = "#") {
+  if (!url || typeof url !== "string") return fallback;
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return escapeHtml(trimmed);
+  }
+  return fallback;
+}
+
+function safeCssUrl(url, fallback = "motd.jpg") {
+  if (!url || typeof url !== "string") return fallback;
+  const trimmed = url.trim();
+  if (trimmed === "motd.jpg" || /^https?:\/\//i.test(trimmed)) {
+    return escapeHtml(trimmed.replace(/['"()\\]/g, ""));
+  }
+  return fallback;
+}
+
 function formatPlaytime(mins) {
   if (!mins || isNaN(mins) || mins <= 0) return "0 Mins";
   if (mins < 60) {
@@ -146,11 +174,16 @@ async function fetchFeaturedMaps() {
           : `${formattedTime} (All-Time)`;
         const badgeClass = isWeekly ? "badge-weekly" : "badge-alltime";
         const badgeText = isWeekly ? "This Week" : "All-Time Top";
-        const cleanTitle = m.name.replace(/\[.*?\]/g, "").trim();
+        const cleanTitle = escapeHtml(m.name.replace(/\[.*?\]/g, "").trim());
+        const safeImg = safeCssUrl(m.imageUrl, "motd.jpg");
+        const safeMapUrl = safeUrl(
+          m.url,
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=3681622958",
+        );
 
         return `
           <div class="map-card" style="animation: fadeIn 0.5s ease-out forwards; opacity: 0; animation-delay: ${index * 0.15}s">
-            <div class="map-card-image" style="background-image: url('${m.imageUrl}')">
+            <div class="map-card-image" style="background-image: url('${safeImg}')">
               <span class="map-badge ${badgeClass}">${badgeText}</span>
             </div>
             <div class="map-card-content">
@@ -159,7 +192,7 @@ async function fetchFeaturedMaps() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 ${timeLabel}
               </div>
-              <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="subscribe-btn">View Map</a>
+              <a href="${safeMapUrl}" target="_blank" rel="noopener noreferrer" class="subscribe-btn">View Map</a>
             </div>
           </div>
         `;

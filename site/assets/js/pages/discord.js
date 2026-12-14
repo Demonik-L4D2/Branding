@@ -108,10 +108,13 @@ function parseDiscordMarkdown(text) {
   html = html.replace(/__(.*?)__/g, "<u>$1</u>");
   html = html.replace(/~~(.*?)~~/g, "<s>$1</s>");
   html = html.replace(/`(.*?)`/g, "<code>$1</code>");
-  html = html.replace(
-    /\[(.*?)\]\((.*?)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #5865F2; text-decoration: underline;">$1</a>',
-  );
+  html = html.replace(/\[(.*?)\]\((.*?)\)/g, (_, label, url) => {
+    const trimmed = url.trim();
+    if (/^https?:\/\//i.test(trimmed)) {
+      return `<a href="${trimmed}" target="_blank" rel="noopener noreferrer" style="color: #5865F2; text-decoration: underline;">${label}</a>`;
+    }
+    return label;
+  });
 
   return html;
 }
@@ -144,8 +147,15 @@ function renderDiscordEvents(discordEvents) {
         );
         const formattedTime = formatEventTime(event.start_time);
 
-        const coverHtml = event.cover_url
-          ? `<img src="${event.cover_url}" class="event-cover" alt="${event.name}" />`
+        const safeCoverUrl = safeUrl(event.cover_url);
+        const safeEventName = escapeHtml(event.name);
+        const safeEventUrl = safeUrl(
+          event.url,
+          "https://discord.gg/wGU8ndUCh7",
+        );
+
+        const coverHtml = safeCoverUrl
+          ? `<img src="${safeCoverUrl}" class="event-cover" alt="${safeEventName}" />`
           : `<div class="event-cover-placeholder"></div>`;
 
         const descHtml = event.description
@@ -155,7 +165,7 @@ function renderDiscordEvents(discordEvents) {
         const locHtml = event.location
           ? `<div class="event-location">
                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C10.3 20 2 12.3 2 10a10 10 0 0 1 20 0c0 2.3-8.3 10-10 11.7z"/></svg>
-               <span>${event.location}</span>
+               <span>${escapeHtml(event.location)}</span>
              </div>`
           : "";
 
@@ -178,14 +188,14 @@ function renderDiscordEvents(discordEvents) {
                 </div>
                 <span class="event-time" style="font-weight: bold; color: #5865f2;">${relativeTime}</span>
               </div>
-              <h4 class="event-title">${event.name}</h4>
+              <h4 class="event-title">${safeEventName}</h4>
               <div class="event-time">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>${formattedTime}</span>
               </div>
               ${descHtml}
               ${locHtml}
-              <a href="${event.url}" target="_blank" rel="noopener noreferrer" class="event-btn">Join Event</a>
+              <a href="${safeEventUrl}" target="_blank" rel="noopener noreferrer" class="event-btn">Join Event</a>
             </div>
           </div>
         `;

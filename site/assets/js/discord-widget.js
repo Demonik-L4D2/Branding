@@ -4,6 +4,25 @@ const API_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/data
 let lastDiscordWidgetData = null;
 let top10DiscordSet = new Set();
 
+function escapeHtml(text) {
+  if (text === null || text === undefined) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function safeUrl(url, fallback = "") {
+  if (!url || typeof url !== "string") return fallback;
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return escapeHtml(trimmed);
+  }
+  return fallback;
+}
+
 function formatEventTime(isoString) {
   const date = new Date(isoString);
   return date.toLocaleDateString(undefined, {
@@ -102,7 +121,7 @@ function renderDiscordWidget(data) {
       if (chMembers.length > 0) {
         vcHtml += `<div style="background: rgba(0,0,0,0.3); border-radius: 8px; margin-bottom: 10px; overflow: hidden; border: 1px solid rgba(88, 101, 242, 0.2);">
                          <div style="background: rgba(88, 101, 242, 0.25); padding: 8px 15px; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.1rem; border-bottom: 1px solid rgba(88, 101, 242, 0.3); display: flex; justify-content: space-between; align-items: center;">
-                             <span>🔊 ${ch.name}</span>
+                             <span>🔊 ${escapeHtml(ch.name)}</span>
                              <span style="font-size: 0.85rem; color: #23a559; font-weight: bold;">${chMembers.length} active</span>
                          </div>
                          <div style="padding: 10px 15px;">
@@ -115,8 +134,8 @@ function renderDiscordWidget(data) {
                                    : "";
                                  return `
                                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                                     <img src="${m.avatar_url}" style="width: 20px; height: 20px; border-radius: 50%; border: 1px solid ${avatarBorder};" />
-                                     <span style="color: #e0e0e0; font-size: 0.9rem;">${m.username}</span>
+                                     <img src="${safeUrl(m.avatar_url)}" style="width: 20px; height: 20px; border-radius: 50%; border: 1px solid ${avatarBorder};" />
+                                     <span style="color: #e0e0e0; font-size: 0.9rem;">${escapeHtml(m.username)}</span>
                                      ${top10Pill}
                                  </div>
                              `;
@@ -226,23 +245,24 @@ function renderDiscordWidget(data) {
               gameHtml = `<div style="color: #ef4444; font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; gap: 4px;">🧟 Playing L4D2</div>`;
               badgeHtml = `<span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: bold; white-space: nowrap;">IN L4D2</span>`;
             } else {
-              gameHtml = `<div style="color: #c084fc; font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; display: flex; align-items: center; gap: 4px;" title="${m.game.name}">🎮 ${m.game.name}</div>`;
+              const safeGameName = escapeHtml(m.game.name);
+              gameHtml = `<div style="color: #c084fc; font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; display: flex; align-items: center; gap: 4px;" title="${safeGameName}">🎮 ${safeGameName}</div>`;
               badgeHtml = `<span style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 500; white-space: nowrap;">IN-GAME</span>`;
             }
           } else {
             gameHtml = `<div style="color: #71717a; font-size: 0.75rem;">Online on Discord</div>`;
-            badgeHtml = `<span style="color: ${statusColor}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">${m.status || "online"}</span>`;
+            badgeHtml = `<span style="color: ${statusColor}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">${escapeHtml(m.status || "online")}</span>`;
           }
 
           return `
             <div class="player-item" style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; gap: 10px;">
               <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
                 <div style="position: relative; flex-shrink: 0;">
-                  <img src="${m.avatar_url}" style="width: 26px; height: 26px; border-radius: 50%; display: block; ${avatarBorderStyle}" />
+                  <img src="${safeUrl(m.avatar_url)}" style="width: 26px; height: 26px; border-radius: 50%; display: block; ${avatarBorderStyle}" />
                   <span style="position: absolute; bottom: -1px; right: -1px; width: 8px; height: 8px; border-radius: 50%; background: ${statusColor}; border: 1.5px solid #141414;"></span>
                 </div>
                 <div style="min-width: 0;">
-                  <div style="color: #f4f4f5; font-size: 0.88rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px;">${m.username}</div>
+                  <div style="color: #f4f4f5; font-size: 0.88rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px;">${escapeHtml(m.username)}</div>
                   ${gameHtml}
                 </div>
               </div>
