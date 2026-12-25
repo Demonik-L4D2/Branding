@@ -215,9 +215,7 @@ function renderDiscordWidget(data) {
       const scrollHint = document.getElementById("discord-scroll-hint");
       if (scrollHint) {
         scrollHint.innerText =
-          displayMembers.length > 0
-            ? `${displayMembers.length} online • Scroll to browse`
-            : "Live Gaming & Online";
+          displayMembers.length > 6 ? "Scroll to browse" : "Live Activity";
       }
 
       widgetList.innerHTML = displayMembers
@@ -246,7 +244,7 @@ function renderDiscordWidget(data) {
               badgeHtml = `<span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: bold; white-space: nowrap;">IN L4D2</span>`;
             } else {
               const safeGameName = escapeHtml(m.game.name);
-              gameHtml = `<div style="color: #c084fc; font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; display: flex; align-items: center; gap: 4px;" title="${safeGameName}">🎮 ${safeGameName}</div>`;
+              gameHtml = `<div style="color: #c084fc; font-size: 0.75rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${safeGameName}">🎮 ${safeGameName}</div>`;
               badgeHtml = `<span style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); padding: 2px 7px; border-radius: 4px; font-size: 0.68rem; font-weight: 500; white-space: nowrap;">IN-GAME</span>`;
             }
           } else {
@@ -256,13 +254,13 @@ function renderDiscordWidget(data) {
 
           return `
             <div class="player-item" style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; gap: 10px;">
-              <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
                 <div style="position: relative; flex-shrink: 0;">
                   <img src="${safeUrl(m.avatar_url)}" style="width: 26px; height: 26px; border-radius: 50%; display: block; ${avatarBorderStyle}" />
                   <span style="position: absolute; bottom: -1px; right: -1px; width: 8px; height: 8px; border-radius: 50%; background: ${statusColor}; border: 1.5px solid #141414;"></span>
                 </div>
-                <div style="min-width: 0;">
-                  <div style="color: #f4f4f5; font-size: 0.88rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px;">${escapeHtml(m.username)}</div>
+                <div style="min-width: 0; flex: 1;">
+                  <div style="color: #f4f4f5; font-size: 0.88rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(m.username)}</div>
                   ${gameHtml}
                 </div>
               </div>

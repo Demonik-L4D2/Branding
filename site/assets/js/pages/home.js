@@ -201,9 +201,7 @@ async function fetchServerData() {
       if (serverScrollBar) serverScrollBar.style.display = "flex";
       if (serverScrollHint) {
         serverScrollHint.innerText =
-          players.length > 5
-            ? `${players.length} in-game • Scroll to browse`
-            : "In-Game Now";
+          players.length > 5 ? "Scroll to browse" : "In-Game Now";
       }
       listEl.innerHTML = players
         .map(

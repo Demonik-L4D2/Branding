@@ -226,18 +226,21 @@
             </div>
           </div>
 
-          <div id="discord-voice-channels" style="margin-bottom: 20px"></div>
+          <div id="discord-voice-channels"></div>
 
           <div
             class="info-label"
             style="
-              margin: 15px 0 10px 0;
+              margin: 0 0 8px 0;
               display: flex;
               justify-content: space-between;
               align-items: center;
+              gap: 8px;
             "
           >
-            <span>Community Activity</span>
+            <span style="white-space: nowrap; flex-shrink: 0"
+              >Community Activity</span
+            >
             <span
               id="discord-scroll-hint"
               style="
@@ -245,6 +248,8 @@
                 color: #888;
                 text-transform: none;
                 font-weight: normal;
+                white-space: nowrap;
+                text-align: right;
               "
               >Scroll to browse</span
             >
