@@ -129,7 +129,7 @@ function renderDiscordEvents(discordEvents) {
     if (discordEvents.length > 1) {
       eventsScrollBar.style.display = "flex";
       if (eventsScrollHint) {
-        eventsScrollHint.innerText = `${discordEvents.length} events • Scroll to browse`;
+        eventsScrollHint.innerText = "Scroll to browse";
       }
     } else {
       eventsScrollBar.style.display = "none";

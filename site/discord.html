@@ -305,12 +305,15 @@
             class="info-label"
             style="
               display: none;
-              margin: 0 0 10px 0;
+              margin: 0 0 8px 0;
               justify-content: space-between;
               align-items: center;
+              gap: 8px;
             "
           >
-            <span>Upcoming Schedule</span>
+            <span style="white-space: nowrap; flex-shrink: 0"
+              >Upcoming Schedule</span
+            >
             <span
               id="events-scroll-hint"
               style="
@@ -318,6 +321,8 @@
                 color: #888;
                 text-transform: none;
                 font-weight: normal;
+                white-space: nowrap;
+                text-align: right;
               "
               >Scroll to browse</span
             >
