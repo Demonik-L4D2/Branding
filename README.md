@@ -50,6 +50,6 @@
     <a href="https://demonik-l4d2.com/privacy.html">Privacy Policy</a> ·
     <a href="LICENSE">MIT License</a> ·
     <a href="NOTICE">Brand Notice</a><br />
-    © 2026 Demonik Coop-20 — All rights reserved.
+    © 2027 Demonik Coop-20 — All rights reserved.
   </sub>
 </p>
